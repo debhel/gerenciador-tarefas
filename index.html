@@ -11,7 +11,6 @@
     <main>
         <h1>Gerenciador de Tarefas</h1> <!-- espaço pro nome da aplicação -->
         <p>Organize a sua semana!</p> <!-- colocar alguma frase relacionada a organização para a estética -->
-    
         <section class="addTarefas">
             <form id="formTarefa">
                 <h2>Nova Tarefa</h2>
@@ -21,25 +20,24 @@
                 
                 <label>Categoria:</label>
                 <select name="categoria" id="categoria">
-                    <option value="trabalho">Trabalho</option>
-                    <option value="estudos">Estudos</option>
-                    <option value="compras">Compras</option>
-                    <option value="casa">Casa</option>
-                    <option value="pessoal">Pessoal</option>
+                    <option value="1">Trabalho</option>
+                    <option value="2">Estudos</option>
+                    <option value="3">Compras</option>
+                    <option value="4">Casa</option>
+                    <option value="5">Pessoal</option>
                 </select>
 
                 <label>Prioridade:</label>
                 <select name="prioridade" id="prioridade">
-                    <option value="baixa">Baixa</option>
-                    <option value="media">Média</option>
-                    <option value="alta">Alta</option>
+                    <option value="1">Baixa</option>
+                    <option value="2">Média</option>
+                    <option value="3">Alta</option>
                 </select>
 
                 <label>Prazo:</label>
                 <input type="date" name="prazo" id="prazo">
 
-                <button type="submit" id="adicionar">+ A
-                    dicionar tarefa</button>
+                <button type="submit" id="adicionar">+ Adicionar tarefa</button>
             </form>
         </section>
         
@@ -48,18 +46,19 @@
 
             <label>Situação:</label>
             <select name="filtroSituacao" id="filtroSituacao">
-                <option>Todas</option>
-                <option>Pendentes</option>
-                <option>Concluídas</option>
+                <option value="0">Todas</option>
+                <option value="1">Pendentes</option>
+                <option value="2">Concluídas</option>
             </select>
 
             <label>Categoria:</label>
             <select name="filtroCategoria" id="filtroCategoria">
-                <option value="trabalho">Trabalho</option>
-                <option value="estudos">Estudos</option>
-                <option value="compras">Compras</option>
-                <option value="casa">Casa</option>
-                <option value="pessoal">Pessoal</option>
+                <option value="0">Todas</option>
+                <option value="1">Trabalho</option>
+                <option value="2">Estudos</option>
+                <option value="3">Compras</option>
+                <option value="4">Casa</option>
+                <option value="5">Pessoal</option>
             </select>
 
             <ul id="listaTarefas">

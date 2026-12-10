@@ -9,3 +9,8 @@
     flex-direction: column;
     gap: 5px;
 }
+
+.icone {
+    max-width: 2ch;
+    max-height: 2ch;
+}

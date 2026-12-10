@@ -7,19 +7,34 @@ document.addEventListener("DOMContentLoaded", function(){
 
     let vetorTarefas = JSON.parse(localStorage.getItem("tarefas")) || [];
 
-    fSituacao.addEventListener('change', function(e){
-        console.log(fSituacao.value);                //testando
-    });
-
-    fCategoria.addEventListener('change', function(e){
-        console.log(fCategoria.value);               //testando
-    });
-
     function salvarDados(){
         localStorage.setItem("tarefas", JSON.stringify(vetorTarefas));
     }
 
-    exibirTarefas();
+    function filtrarTarefas(tarefa){
+
+        if(fSituacao.value == "1" && tarefa.situacao == true){
+            return false;
+        }
+
+        if(fSituacao.value == "2" && tarefa.situacao == false){
+            return false;
+        }
+
+        if(fCategoria.value != "0" && tarefa.categoria != fCategoria.value){
+            return false;
+        }
+
+        return true;
+    }
+
+    fSituacao.addEventListener('change', function(e){
+        exibirTarefas();
+    });
+
+    fCategoria.addEventListener('change', function(e){
+        exibirTarefas();
+    });
 
     const excluirTarefa = function excluirTarefa(e){
         let tarefaID = e.target.id;
@@ -35,10 +50,6 @@ document.addEventListener("DOMContentLoaded", function(){
         salvarDados();
         exibirTarefas();
     }
-
-   /* function filtrarTarefas(){
-        desenvolver a função dos filtros
-    }*/
 
     function exibirTarefas(){
 
@@ -64,6 +75,10 @@ document.addEventListener("DOMContentLoaded", function(){
             const vetorPosicao = vetorTarefas[r];
             let status;
 
+            if(filtrarTarefas(vetorPosicao) == false){
+                continue;
+            }
+
             botaoExcluir.setAttribute("id", vetorTarefas[r].id);
             botaoConcluir.setAttribute("id", vetorTarefas[r].id);
 
@@ -76,8 +91,17 @@ document.addEventListener("DOMContentLoaded", function(){
             addLi.textContent = vetorPosicao.descricao + " \u2022 " + 
             vetorPosicao.categoria + " Prioridade: " + vetorPosicao.prioridade + " " + 
             vetorPosicao.prazo + " " + status;
-            botaoConcluir.textContent = "Concluir";
-            botaoExcluir.textContent = "Excluir";
+            let image = document.createElement("img");
+            image.src = "imagens/lixeira.svg";
+            image.alt = "icone lixo";
+            image.classList.add("icone")
+            botaoExcluir.appendChild(image);
+
+            if(vetorPosicao.situacao == false){
+                botaoConcluir.textContent = "Concluir";
+            }else{
+                botaoConcluir.textContent = "Desmarcar";
+            }
 
             listaTarefas.appendChild(addLi);
             addLi.appendChild(botaoConcluir);
@@ -88,7 +112,6 @@ document.addEventListener("DOMContentLoaded", function(){
                 
                 if(vetorPosicao.situacao == false){
                     vetorPosicao.situacao = true;
-                    botaoConcluir.textContent = "Desmarcar";
                 }else{
                     vetorPosicao.situacao = false;
                 }
