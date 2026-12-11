@@ -11,3 +11,6 @@ armazenar os dados.
 - CSS3
 - JavaScript
 - LocalStorage
+
+## Créditos
+As imagens e os ícones utilizados no projeto foram obtidos no [SVG Repo](https://www.svgrepo.com/).
